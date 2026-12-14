@@ -17,7 +17,7 @@ module top_tb;
 
         initial begin
                 $dumpfile("report.vcd");
-                $dumpvars(0, top_tb);
+                $dumpvars();
 
                 {D, C, B, A} = 4'd0; #20;
                 {D, C, B, A} = 4'd1; #20;
