@@ -1,15 +1,6 @@
 module top_tb;
-        reg  A;
-        reg  B;
-        reg  C;
-        reg  D;
-        wire a;
-        wire b;
-        wire c;
-        wire d;
-        wire e;
-        wire f;
-        wire g;
+        reg  A,B,C,D;
+        wire a,b,c,d,e,f,g;
 
         cd4511 uut(A, B, C, D, a, b, c, d, e, f, g);
 
