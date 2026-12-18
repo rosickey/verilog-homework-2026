@@ -1,24 +1,21 @@
 module top_tb;
-        reg  clk;
-        reg  reset;
-        wire led1;
-        wire led2;
+        wire led_fast;
+        wire led_slow;
+        wire [3:0] cnt_fast;
+        wire [5:0] cnt_slow;
 
-        led_blink uut(clk, reset, led1, led2);
+        led_blink u_led_blink(led_fast, led_slow);
 
-        initial begin
-                $dumpfile("report.vcd");
-                $dumpvars();
-
-                clk   = 1'b0;
-                reset = 1'b1;
-
-                #25  reset = 1'b0;
-                #800 $finish;
-        end
-
-        always #10 clk = ~clk;
+        assign cnt_fast = u_led_blink.cnt_fast;
+        assign cnt_slow = u_led_blink.cnt_slow;
 
         initial
-                $monitor("time=%0t  reset=%b  cnt=%b  led1=%b  led2=%b", $time, reset, uut.cnt, led1, led2);
+        begin
+                $dumpfile("top_tb.vcd");
+                $dumpvars();
+                $monitor("t=%0t  cnt_fast=%0d led_fast=%b  cnt_slow=%0d led_slow=%b",
+                        $time, cnt_fast, led_fast, cnt_slow, led_slow);
+
+                #4000 $finish;
+        end
 endmodule
