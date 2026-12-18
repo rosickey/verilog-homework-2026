@@ -1,3 +1,4 @@
+`timescale 1ns/1ns
 module top_tb;
         wire led_fast;
         wire led_slow;
