@@ -5,22 +5,7 @@ module tb_ls138;
     reg E1, E2, E3;
     wire Y0, Y1, Y2, Y3, Y4, Y5, Y6, Y7;
 
-    ls138 uut (
-        .A0(A0),
-        .A1(A1),
-        .A2(A2),
-        .E1(E1),
-        .E2(E2),
-        .E3(E3),
-        .Y0(Y0),
-        .Y1(Y1),
-        .Y2(Y2),
-        .Y3(Y3),
-        .Y4(Y4),
-        .Y5(Y5),
-        .Y6(Y6),
-        .Y7(Y7)
-    );
+    ls138 uut (A0,A1,A2,E1,E2,E3,Y0,Y1,Y2,Y3,Y4,Y5,Y6,Y7);
 
     wire [7:0] y_out;
     assign y_out = {Y0,Y1,Y2,Y3,Y4,Y5,Y6,Y7};
