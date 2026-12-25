@@ -1,3 +1,4 @@
+`timescale 1ms/1ms
 module cd4017(clk,reset,inhibit,cout,q);
 	input clk,reset,inhibit;
 	output cout;
