@@ -1,3 +1,4 @@
+`timescale 1ms/1ms
 module cd4511(A0, A1, A2, A3, a, b, c, d, e, f, g);
 	input A0, A1, A2, A3;
 	output a, b, c, d, e, f, g;
