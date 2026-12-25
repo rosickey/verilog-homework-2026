@@ -1,16 +1,25 @@
-module cd4017(key, reset, q);
-	input key;			// 按键，上升沿计数一次
-	input reset;		// 上电复位，数码管显示 0
-	output [1:0] q;		// 状态码：0→1→2→0 循环
-	reg [1:0] q;
+module cd4017(clk, reset, inhibit, cout, q);
+	input clk, reset, inhibit;
+	output cout;
+	output [9:0] q;
+	reg [3:0] count;
 
-	always @(posedge key or posedge reset)
+	initial
+		count = 4'd0;
+
+	always @(posedge clk or posedge reset)
 	begin
 		if(reset)
-			q <= 2'd0;
-		else if(q == 2'd2)
-			q <= 2'd0;
-		else
-			q <= q + 1'b1;
+			count <= 4'd0;
+		else if(!inhibit)
+		begin
+			if(count == 4'd9)
+				count <= 4'd0;
+			else
+				count <= count + 1'b1;
+		end
 	end
+
+	assign q = 10'b0000_0000_01 << count;
+	assign cout = !(count < 9);
 endmodule
