@@ -9,17 +9,8 @@ module cd4017(clk, reset, inhibit, cout, q);
         count = 4'd0;
 
     always @(posedge clk or posedge reset)
-    begin
-        if (reset)
-            count <= 4'd0;
-        else if (!inhibit)
-        begin
-            if (count == 4'd9)
-                count <= 4'd0;
-            else
-                count <= count + 1'b1;
-        end
-    end
+        if (reset) count <= 4'd0;
+        else if (!inhibit) count <= (count == 4'd9) ? 4'd0 : count + 1'b1;
 
     assign q = 10'b0000_0000_01 << count;
     assign cout = !(count < 4'd9);
