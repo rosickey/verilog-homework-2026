@@ -1,0 +1,22 @@
+module decoder_138(a,b,c,G1,G2A_n,G2B_n,Y);
+    input a,b,c;
+    input G1,G2A_n,G2B_n;
+    output reg [7:0] Y;
+	always @(*) begin
+	if(G1 && !G2A_n && !G2B_n) begin
+        case({c,b,a})
+            3'b000 : Y = 8'b11111110;
+            3'b001 : Y = 8'b11111101;
+            3'b010 : Y = 8'b11111011;
+            3'b011 : Y = 8'b11110111;
+            3'b100 : Y = 8'b11101111;
+            3'b101 : Y = 8'b11011111;
+            3'b110 : Y = 8'b10111111;
+            3'b111 : Y = 8'b01111111;
+        endcase
+    end
+    else begin
+        Y = 8'b11111111;
+    end
+end
+endmodule

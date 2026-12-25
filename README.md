@@ -6,91 +6,44 @@
 
 **第一次提交只注册身份；注册通过后，再提交课程作业。** 本说明不包含具体实验题目，`HW01`、`HW02` 及文件名均为提交流程示例，不代表已发布的作业。具体任务、软件版本、提交格式和截止时间以教师发布的要求为准。
 
-## 第一次提交没有通过的同学，请尽快修改，修改后再次提交
+## [第一次提交](https://github.com/rosickey/verilog-homework-2026#%E4%BA%8Cwindows-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
 
-# EDA 学生注册 PR 错误处理
+> [第一次提交成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/registration-grades.md)
 
-| PR | 学号 | 姓名 | 原因 |
-| --- | --- | --- | --- |
-| 11 | 240210237 | 沈强 | students/240210237/.student.yml：必须包含 student_id、name、github_username |
-| 13 | 240210105 | 彭慧瑛 | students/240210105/.student.yml：必须包含 student_id、name、github_username |
-| 16 | 240210107 | 陈芷颖 | 注册 PR 只能新增 students/240210107/.student.yml |
-| 17 | 240210240 | 游鹏 | 来源分支必须为 9 位学号 |
-| 19 | 240210205 | 邓巧 | 注册 PR 只能新增 students/240210205/.student.yml |
-| 22 | 240210121 | 彭子亮 | 注册 PR 只能新增 students/240210121/.student.yml |
-| 24 | 240210123 | 刘廷滔 | 注册 PR 只能新增 students/240210123/.student.yml |
-| 25 | 240210103 | 袁露南 | 注册 PR 只能新增 students/240210103/.student.yml |
-| 31 | 240210140 | 吴族文 | students/240210140/.student.yml：必须包含 student_id、name、github_username |
-| 34 | 240210138 | 熊国祺 | 来源分支必须为 9 位学号 |
-| 36 | 240210210 | 黄顺仟 | students/240210210/.student.yml：必须包含 student_id、name、github_username |
-| 37 | 240210124 | 陆冠印 | 注册 PR 只能新增 students/240210124/.student.yml |
-| 39 | 240210204 | 朱丽娜 | 注册 PR 只能新增 students/240210204/.student.yml |
-| 50 | 240210141 | 张焜 | students/240210141/.student.yml：必须包含 student_id、name、github_username |
-| 51 | 240210119 | 黄屿可 | students/240210119/.student.yml：必须包含 student_id、name、github_username |
-| 52 | 240210135 | 万宇政 | students/240210135/.student.yml：必须包含 student_id、name、github_username |
-| 54 | 240210106 | 温琳琳 | students/240210106/.student.yml：必须包含 student_id、name、github_username |
-| 56 | 240210240 | 游鹏 | 来源分支必须为 9 位学号 |
-| 59 | 240210106 | 温琳琳 | students/240210106/.student.yml：必须包含 student_id、name、github_username |
-| 60 | 240210123 | 刘廷滔 | 来源分支必须为 9 位学号 |
-| 62 | 240210105 | 彭慧瑛 | 首次注册只能新增一个 .student.yml，不能同时交作业或其他文件 |
-| 65 |  |  | 首次注册只能新增一个 .student.yml，不能同时交作业或其他文件 |
-| 66 | 240210209 | 林慧怡 | 来源分支必须为 9 位学号 |
-| 69 | 240210201 | 蒋灵慧 | 注册 PR 只能新增 students/240210201/.student.yml |
+## [第一次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW01)
 
-## 未提交的学生
+> [HW01成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW01-grades.md)
 
-| 学号 | 姓名 | 班级 |
-| --- | --- | --- |
-| 240210101 | 姚敏敏 | 2402101 |
-| 240210103 | 袁露南 | 2402101 |
-| 240210107 | 陈芷颖 | 2402101 |
-| 240210114 | 周世轩 | 2402101 |
-| 240210115 | 李诗瀚 | 2402101 |
-| 240210119 | 黄屿可 | 2402101 |
-| 240210121 | 彭子亮 | 2402101 |
-| 240210122 | 王云豪 | 2402101 |
-| 240210128 | 黄嘉雨 | 2402101 |
-| 240210133 | 刘太翔 | 2402101 |
-| 240210135 | 万宇政 | 2402101 |
-| 240210138 | 熊国祺 | 2402101 |
-| 240210140 | 吴族文 | 2402101 |
-| 240210141 | 张焜 | 2402101 |
-| 240210142 | 张钲明 | 2402101 |
-| 240210143 | 胡锦润 | 2402101 |
-| 240210145 | 王苏宇 | 2402101 |
-| 240210146 | 谭博文 | 2402101 |
-| 240210147 | 舒文祥 | 2402101 |
-| 240210204 | 朱丽娜 | 2402102 |
-| 240210205 | 邓巧 | 2402102 |
-| 240210206 | 朱燕 | 2402102 |
-| 240210210 | 黄顺仟 | 2402102 |
-| 240210214 | 况鑫 | 2402102 |
-| 240210215 | 张立鹏 | 2402102 |
-| 240210217 | 方仁涛 | 2402102 |
-| 240210218 | 宋楚文 | 2402102 |
-| 240210220 | 舒磊 | 2402102 |
-| 240210221 | 郭聪 | 2402102 |
-| 240210223 | 卢嘉豪 | 2402102 |
-| 240210224 | 李裕涛 | 2402102 |
-| 240210225 | 周维 | 2402102 |
-| 240210226 | 李海峰 | 2402102 |
-| 240210227 | 蔡延石 | 2402102 |
-| 240210228 | 余思诚 | 2402102 |
-| 240210230 | 魏俊杰 | 2402102 |
-| 240210231 | 丁志明 | 2402102 |
-| 240210232 | 杨光 | 2402102 |
-| 240210233 | 李俊杰 | 2402102 |
-| 240210234 | 雷茂昊 | 2402102 |
-| 240210235 | 胡志斌 | 2402102 |
-| 240210237 | 沈强 | 2402102 |
-| 240210238 | 卢俊峰 | 2402102 |
-| 240210241 | 陈家豪 | 2402102 |
-| 240210242 | 陈文超 | 2402102 |
-| 240210243 | 胡结迅 | 2402102 |
-| 240210244 | 李程鑫 | 2402102 |
-| 240210247 | 穆均玮 | 2402102 |
-| 240210248 | 马俊乐 | 2402102 |
+## [第二次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW02)
 
+> [HW02成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW02-grades.md)
+
+## [第三次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW03)
+
+> [HW03成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW03-grades.md)
+
+## [第四次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW04)
+
+> [HW04成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW04-grades.md)
+
+- 前四次作业16周周五（周五17:00）截止提交
+
+## [第五次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW05)
+
+> [HW05成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW05-grades.md)
+
+## [第六次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW06)
+
+> [HW06成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW06-grades.md)
+
+## [第七次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW07)
+
+
+- 1.作业严格按照文件名规则提交！
+- 2.代码风格严格按照课本统一标准。例如，**不能使用“.” .clk这种形式表示参量** **不能使用“.” .clk这种形式表示参量** **不能使用“.” .clk这种形式表示参量**
+- 3.不符合merge合并都已经reverse撤销
+- 4.请严格按照上述要求修改，检查后，再次慎重提交PR
+- 5.每个PR提交一次作业
 ## 一、必须遵守的规则
 
 每位同学使用自己的 GitHub 账号、9 位完整学号、学号分支和个人目录。例如，11 专业 1 号学生的学号为 `240201101`：
@@ -355,6 +308,7 @@ git status
 ```
 
 如有未处理的本地改动，先确认并妥善保存；不要直接覆盖文件。确认可以同步后执行：
+每次执行一条指令，不要全复制，确认无误后，再继续！
 
 ```bash
 git fetch upstream
@@ -372,7 +326,7 @@ git merge --no-edit upstream/main
 mkdir -p students/240201101/HW01
 ```
 
-将要求的文件放入该目录。以下只是结构示例，文件名应按实际任务调整：
+执行上述命令后，再鼠标操作，将要求的文件放入上述目录。以下只是结构示例，文件名应按实际任务调整：
 
 | 示例路径 | 说明 |
 | --- | --- |
@@ -382,6 +336,7 @@ mkdir -p students/240201101/HW01
 | `students/240201101/HW01/report.pdf` | 仅在任务要求报告时提交 |
 | `students/240201101/HW02/` | 后续第二次作业目录，不是新分支 |
 
+后续作业将目录和提交信息中的 `HW01` 换成相应编号。
 不要把别人的文件或课程公共文件复制进本次提交中。提交前保存编辑器、仿真软件或工程中的最新修改，并按作业要求完成本地检查。
 
 ### 4. 检查并提交
@@ -409,7 +364,8 @@ git push origin 240201101
 
 ### 5. 创建作业 PR
 
-PR 方向仍为本人 Fork 的学号分支，到 `rosickey/verilog-homework-2026` 的 `main`。
+在 GitHub 打开自己的 页面仓库，第4步如果正确，页面会出现**Compare & pull request**横幅。
+ 点击 **Compare & pull request**；没有提示时可通过 **Contribute → Open pull request** 或 **Pull requests → New pull request** 进入比较页面，必要时选择 **compare across forks**。
 
 标题格式为 `[学号] 作业编号 - 姓名`，例如：
 
@@ -443,7 +399,6 @@ git push origin 240201101
 
 原 PR 会自动更新；已启用的检查也会重新运行。若原 PR 已合并，先同步教师仓库，再按教师要求提交修订并创建新的 PR。
 
-需要提交报告或导出图纸的作业，修改源文件后记得重新生成对应输出文件。
 
 ## 六、常见问题
 
