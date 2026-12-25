@@ -1,4 +1,4 @@
-module decode4_7(A0,A1,A2,A3,a,b,c,d,e,f,g);
+module cd4511(A0,A1,A2,A3,a,b,c,d,e,f,g);
 input A0,A1,A2,A3;
 output reg a,b,c,d,e,f,g;
 always @(A0 or A1 or A2 or A3)
