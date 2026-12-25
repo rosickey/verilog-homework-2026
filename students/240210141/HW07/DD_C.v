@@ -60,7 +60,7 @@ module DD_C #(parameter CLK_HZ = 50000000)(
 	assign HEX0_N = ~{seg[0], seg[1], seg[2], seg[3], seg[4], seg[5], seg[6]};
 
 	// State 0: LED on steady; state 1: 1Hz; state 2: 2Hz.
-	assign LEDR[0] = q[0] ? 1'b1 : (q[1] ? clk_1hz : (q[2] ? clk_2hz : 1'b0));
+	assign LEDR[0] = q[0] ? 1'b1 : (q[1] ? ~clk_1hz : (q[2] ? ~clk_2hz : 1'b0));
 	assign LEDR[9:1] = 9'b000000000;
 
 	// Unused 7-segment displays are off.
