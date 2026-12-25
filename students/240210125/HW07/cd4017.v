@@ -1,14 +1,9 @@
 `timescale 1ns / 1ps
-//==========================================================
-// cd4017：十进制计数器 / 译码器
-// 每个 clk 上升沿计一次数，q 为 10 位循环一位有效
-// reset 高有效，inhibit 高电平停止计数
-//==========================================================
 module cd4017(clk, reset, inhibit, cout, q);
-    input  clk, reset, inhibit;
+    input clk, reset, inhibit;
     output cout;
     output [9:0] q;
-    reg    [3:0] count;
+    reg [3:0] count;
 
     initial
         count = 4'd0;
