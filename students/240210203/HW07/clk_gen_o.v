@@ -3,14 +3,12 @@ module clk_gen_o(clk_in, clk_1hz, clk_2hz);
     output reg clk_1hz;    
     output reg clk_2hz;    
     reg [7:0] cnt;         
-
     initial
     begin
         cnt = 8'd0;
         clk_1hz = 1'b0;
         clk_2hz = 1'b0;
     end
-
     always @(posedge clk_in)
     begin
         if (cnt == 8'd249)

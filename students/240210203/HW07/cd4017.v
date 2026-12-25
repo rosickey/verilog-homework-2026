@@ -3,7 +3,6 @@ module cd4017(clk,reset,inhibit,cout,q);
 	output cout;
 	output [9:0] q;
 	reg [3:0] count;
-
 	always@(posedge clk or posedge reset)
 	begin
 		if(reset)

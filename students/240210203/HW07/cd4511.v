@@ -2,7 +2,6 @@ module cd4511(A3,A2,A1,A0,a,b,c,d,e,f,g);
     input A3,A2,A1,A0;
     output a,b,c,d,e,f,g;
     reg a,b,c,d,e,f,g;
-
     always @(A3,A2,A1,A0)
     begin
         case({A3,A2,A1,A0})
