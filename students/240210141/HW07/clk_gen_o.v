@@ -1,37 +1,8 @@
-module clk_gen(clk, clk_1hz, clk_2hz);
-	input clk;
-	output clk_1hz, clk_2hz;
-	reg clk_1hz, clk_2hz;
-	reg [7:0] cnt_1hz;
-	reg [6:0] cnt_2hz;
-
-	initial
-	begin
-		cnt_1hz = 8'd0;
-		cnt_2hz = 7'd0;
-		clk_1hz = 1'b0;
-		clk_2hz = 1'b0;
-	end
-
-	always@(posedge clk)
-	begin
-		if(cnt_1hz == 8'd249)
-		begin
-			cnt_1hz <= 8'd0;
-			clk_1hz <= ~clk_1hz;
-		end
-		else
-			cnt_1hz <= cnt_1hz + 1'b1;
-	end
-
-	always@(posedge clk)
-	begin
-		if(cnt_2hz == 7'd124)
-		begin
-			cnt_2hz <= 7'd0;
-			clk_2hz <= ~clk_2hz;
-		end
-		else
-			cnt_2hz <= cnt_2hz + 1'b1;
-	end
+module clk_gen(clk,clk_1hz,clk_2hz);
+input clk;
+output reg clk_1hz,clk_2hz;
+reg [7:0] c1; reg [6:0] c2;
+initial begin c1=0; c2=0; clk_1hz=0; clk_2hz=0; end
+always@(posedge clk) if(c1==249) begin c1<=0; clk_1hz<=~clk_1hz; end else c1<=c1+1;
+always@(posedge clk) if(c2==124) begin c2<=0; clk_2hz<=~clk_2hz; end else c2<=c2+1;
 endmodule
