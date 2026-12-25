@@ -1,51 +1,15 @@
 `timescale 1ns/1ps
-// 时钟生成模块：clk 初始为 0，每 10ns 翻转一次，周期 20ns
-module clk_gen_o(clk);
-	output clk;
-	reg clk;
-
-	initial
-	begin
-		clk = 1'b0;
-		forever #10 clk = ~clk;
-	end
-endmodule
-
-// 两个 LED 快慢闪烁：led_fast 快闪，led_slow 慢闪
-module led_blink(clk, led_fast, led_slow);
-	input clk;
-	output led_fast, led_slow;
-	reg led_fast, led_slow;
-	reg [3:0] cnt_fast;
-	reg [5:0] cnt_slow;
-
-	initial
-	begin
-		cnt_fast = 4'd0;
-		cnt_slow = 6'd0;
-		led_fast = 1'b0;
-		led_slow = 1'b0;
-	end
-
-	always @(posedge clk)
-	begin
-		if (cnt_fast == 4'd4)
-		begin
-			cnt_fast <= 4'd0;
-			led_fast <= ~led_fast;
-		end
-		else
-			cnt_fast <= cnt_fast + 1'b1;
-	end
-
-	always @(posedge clk)
-	begin
-		if (cnt_slow == 6'd49)
-		begin
-			cnt_slow <= 6'd0;
-			led_slow <= ~led_slow;
-		end
-		else
-			cnt_slow <= cnt_slow + 1'b1;
-	end
+// clk_gen_o：由 HW04 可调激励源改为 500 Hz 基准分频，输出 1 Hz（周期 1 s）和 2 Hz（周期 0.5 s）
+module clk_gen_o(clk_in, clk_1hz, clk_2hz);
+	input clk_in;
+	output reg clk_1hz, clk_2hz;
+	reg [7:0] cnt1;
+	reg [6:0] cnt2;
+	initial begin cnt1 = 8'd0; cnt2 = 7'd0; clk_1hz = 1'b0; clk_2hz = 1'b0; end
+	always @(posedge clk_in)
+		if (cnt1 == 8'd249) begin cnt1 <= 8'd0; clk_1hz <= ~clk_1hz; end
+		else cnt1 <= cnt1 + 1'b1;
+	always @(posedge clk_in)
+		if (cnt2 == 7'd124) begin cnt2 <= 7'd0; clk_2hz <= ~clk_2hz; end
+		else cnt2 <= cnt2 + 1'b1;
 endmodule
