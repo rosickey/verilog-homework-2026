@@ -1,57 +1,23 @@
-`timescale 1ns / 1ps
+// 时钟发生器（复用 HW04 实验模块，仅补上 time scale）
+// zq 为输出时钟的周期，zkb 为高电平占周期的百分比（占空比）
+// 本作业时间单位为 10 ms：zq=50、zkb=50 输出 2 Hz（周期 500 ms）
+//                         zq=2、 zkb=50 输出 50 Hz（周期 20 ms）
+`timescale 10ms/1ms
 
-//==========================================================
-// clk_gen_o：仿真用时钟发生器
-// clk 初始为 0，每 10ns 翻转一次，周期 20ns
-//==========================================================
-module clk_gen_o(clk);
+module clk_gen_o(zkb,zq,clk);
+	input [7:0] zkb;
+	input [7:0] zq;
 	output reg clk;
+	integer high;
 
 	initial
 	begin
-		clk = 1'b0;
-		forever #10 clk = ~clk;
-	end
-endmodule
-
-//==========================================================
-// led_blink：两个 LED 快慢闪烁
-//   led_fast：cnt_fast 计到 4 翻转一次（每 5 个时钟 = 100ns）
-//   led_slow：cnt_slow 计到 49 翻转一次（每 50 个时钟 = 1000ns）
-//==========================================================
-module led_blink(clk, led_fast, led_slow);
-	input  clk;
-	output reg led_fast, led_slow;
-	reg    [3:0] cnt_fast;
-	reg    [5:0] cnt_slow;
-
-	initial
-	begin
-		cnt_fast = 4'd0;
-		cnt_slow = 6'd0;
-		led_fast = 1'b0;
-		led_slow = 1'b0;
-	end
-
-	always @(posedge clk)
-	begin
-		if (cnt_fast == 4'd4)
+		clk=0;
+		forever
 		begin
-			cnt_fast <= 4'd0;
-			led_fast <= ~led_fast;
+			high=zq*zkb/100;
+			#(zq-high) clk=1;
+			#(high) clk=0;
 		end
-		else
-			cnt_fast <= cnt_fast + 1'b1;
-	end
-
-	always @(posedge clk)
-	begin
-		if (cnt_slow == 6'd49)
-		begin
-			cnt_slow <= 6'd0;
-			led_slow <= ~led_slow;
-		end
-		else
-			cnt_slow <= cnt_slow + 1'b1;
 	end
 endmodule
