@@ -1,12 +1,9 @@
 `timescale 1ms/1ms
-
 module clk_gen_o(zkb, zq, clk);
 	input [7:0] zkb;
 	input [15:0] zq;
 	output reg clk;
-
 	integer high;
-
 	initial
 	begin
 		clk = 0;
