@@ -1,67 +1,40 @@
-// ==========================================================
-//  HW07   LED 快慢闪烁          240210132  熊金涛
-//  clk_gen 产生 20ns 周期时钟，led_blink 内部两级分频
-//  led_fast : 每 5 个时钟沿翻转一次
-//  led_slow : 每 50 个时钟沿翻转一次
-// ==========================================================
+module clk_gen_o(clk_in, zkb, zq, clk);
 
-module led_blink(led_fast, led_slow);
+    input clk_in;
 
-        parameter FAST_TOP = 5;         // 快闪分频比
-        parameter SLOW_TOP = 50;        // 慢闪分频比
+    input [7:0] zkb;
 
-        output led_fast, led_slow;
-        reg    led_fast, led_slow;
+    input [31:0] zq;
 
-        reg [3:0] cnt_fast;
-        reg [5:0] cnt_slow;
-        wire      clk;
+    output reg clk;
 
-        clk_gen u_clk(clk);
+    reg [31:0] cnt;
 
-        initial
-        begin
-                cnt_fast = 4'd0;
-                cnt_slow = 6'd0;
-                led_fast = 1'b0;
-                led_slow = 1'b0;
-        end
+    wire [63:0] prod;
 
-        always @(posedge clk)
-        begin
-                if (cnt_fast == FAST_TOP - 1)
-                begin
-                        cnt_fast <= 4'd0;
-                        led_fast <= ~led_fast;
-                end
-                else
-                        cnt_fast <= cnt_fast + 4'd1;
-        end
+    wire [31:0] high;
 
-        always @(posedge clk)
-        begin
-                if (cnt_slow == SLOW_TOP - 1)
-                begin
-                        cnt_slow <= 6'd0;
-                        led_slow <= ~led_slow;
-                end
-                else
-                        cnt_slow <= cnt_slow + 6'd1;
-        end
+    assign prod = zq * zkb;
 
-endmodule
+    assign high = prod / 100;
 
+    initial
+    begin
+        clk = 1'b0;
+        cnt = 32'd0;
+    end
 
-module clk_gen(clk);
+    always @(posedge clk_in)
+    begin
+        if (cnt >= zq - 1)
+            cnt <= 32'd0;
+        else
+            cnt <= cnt + 32'd1;
 
-        parameter HALF = 10;            // 半周期 10ns -> 周期 20ns
-
-        output clk;
-        reg    clk;
-
-        initial
-                clk = 1'b0;
-
-        always #(HALF) clk = ~clk;
+        if (cnt < high)
+            clk <= 1'b1;
+        else
+            clk <= 1'b0;
+    end
 
 endmodule
