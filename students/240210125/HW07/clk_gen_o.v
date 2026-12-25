@@ -1,60 +1,64 @@
 `timescale 1ns / 1ps
-
 //==========================================================
-// clk_gen：仿真用时钟发生器
-// clk 初始为 0，每 10ns 翻转一次 -> 周期 20ns（50MHz）
+// clk_gen_o：把 50MHz 板载时钟分频，得到 LED 闪烁用的时钟
+//   clk_1hz：周期 1 秒（50 000 000 个时钟翻转两次）
+//   clk_2hz：周期 0.5 秒（25 000 000 个时钟翻转两次）
+// 两个常数做成 parameter，便于仿真时用 defparam 缩短
 //==========================================================
-module clk_gen(clk);
-    output clk;
-    reg    clk;
-
-    initial
-    begin
-        clk = 1'b0;
-        forever #10 clk = ~clk;
-    end
-endmodule
-
-
-//==========================================================
-// led_blink：两个 LED 快慢闪烁
-//   led_fast：cnt_fast 数到 4 翻转一次（每 5 个时钟 = 100ns）
-//   led_slow：cnt_slow 数到 49 翻转一次（每 50 个时钟 = 1000ns）
-//==========================================================
-module led_blink(clk, led_fast, led_slow);
+module clk_gen_o(clk, rst, clk_1hz, clk_2hz);
     input  clk;
-    output led_fast, led_slow;
-    reg    led_fast, led_slow;
-    reg    [3:0] cnt_fast;
-    reg    [5:0] cnt_slow;
+    input  rst;
+    output clk_1hz;
+    output clk_2hz;
+    reg    clk_1hz;
+    reg    clk_2hz;
+
+    // 翻转一次需要的时钟个数 - 1
+    parameter CNT_1HZ = 24999999;   // 50MHz / 2 / 1Hz - 1
+    parameter CNT_2HZ = 12499999;   // 50MHz / 2 / 2Hz - 1
+
+    reg [24:0] cnt_1hz;
+    reg [23:0] cnt_2hz;
 
     initial
     begin
-        cnt_fast = 4'd0;
-        cnt_slow = 6'd0;
-        led_fast = 1'b0;
-        led_slow = 1'b0;
+        cnt_1hz  = 25'd0;
+        cnt_2hz  = 24'd0;
+        clk_1hz  = 1'b0;
+        clk_2hz  = 1'b0;
     end
 
-    always @(posedge clk)
+    // 1Hz：数到 CNT_1HZ 翻转一次
+    always @(posedge clk or posedge rst)
     begin
-        if (cnt_fast == 4'd4)
+        if (rst)
         begin
-            cnt_fast <= 4'd0;
-            led_fast <= ~led_fast;
+            cnt_1hz <= 25'd0;
+            clk_1hz <= 1'b0;
+        end
+        else if (cnt_1hz == CNT_1HZ)
+        begin
+            cnt_1hz <= 25'd0;
+            clk_1hz <= ~clk_1hz;
         end
         else
-            cnt_fast <= cnt_fast + 1'b1;
+            cnt_1hz <= cnt_1hz + 1'b1;
     end
 
-    always @(posedge clk)
+    // 2Hz：数到 CNT_2HZ 翻转一次
+    always @(posedge clk or posedge rst)
     begin
-        if (cnt_slow == 6'd49)
+        if (rst)
         begin
-            cnt_slow <= 6'd0;
-            led_slow <= ~led_slow;
+            cnt_2hz <= 24'd0;
+            clk_2hz <= 1'b0;
+        end
+        else if (cnt_2hz == CNT_2HZ)
+        begin
+            cnt_2hz <= 24'd0;
+            clk_2hz <= ~clk_2hz;
         end
         else
-            cnt_slow <= cnt_slow + 1'b1;
+            cnt_2hz <= cnt_2hz + 1'b1;
     end
 endmodule
