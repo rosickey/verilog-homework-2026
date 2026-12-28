@@ -1,45 +1,23 @@
-module cd4017(key, sample_clk, rst_n, value);
+module cd4017(clk, reset, inhibit, cout, q);
 
-    input        key;
-    input        sample_clk;
-    input        rst_n;
-    output [1:0] value;
+	input clk, reset, inhibit;
+	output cout;
+	output [9:0] q;
 
-    reg [1:0] value = 2'd0;
-    reg       d1    = 1'b0;
-    reg       d2    = 1'b0;
-    reg       steady = 1'b0;
-    reg       prior = 1'b0;
-    wire      rise;
+	reg [3:0] count;
 
-    always @(posedge sample_clk or negedge rst_n) begin
-        if (!rst_n) begin
-            d1     <= 1'b0;
-            d2     <= 1'b0;
-            steady <= 1'b0;
-        end else begin
-            d1     <= key;
-            d2     <= d1;
-            steady <= d2;
-        end
-    end
+	always @(posedge clk or posedge reset) begin
+		if (reset)
+			count <= 4'd0;
+		else if (!inhibit) begin
+			if (count == 4'd9)
+				count <= 4'd0;
+			else
+				count <= count + 4'd1;
+		end
+	end
 
-    always @(posedge sample_clk or negedge rst_n) begin
-        if (!rst_n) begin
-            prior <= 1'b0;
-        end else begin
-            prior <= steady;
-        end
-    end
-
-    assign rise = steady & (~prior);
-
-    always @(posedge sample_clk or negedge rst_n) begin
-        if (!rst_n) begin
-            value <= 2'd0;
-        end else if (rise) begin
-            value <= (value == 2'd2) ? 2'd0 : value + 1'b1;
-        end
-    end
+	assign q = 10'b0000000001 << count;
+	assign cout = !(count < 4'd9);
 
 endmodule

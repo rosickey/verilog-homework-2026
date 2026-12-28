@@ -1,40 +1,27 @@
-module DE1_SoC(CLOCK_500Hz, SW, KEY_N, LEDR,
-               HEX0_N, HEX1_N, HEX2_N, HEX3_N, HEX4_N, HEX5_N);
+module DE1_SoC(CLOCK_500Hz, KEY_N, LEDR, HEX0_N);
 
-    input        CLOCK_500Hz;
-    input  [9:0] SW;
-    input  [3:0] KEY_N;
-    output [9:0] LEDR;
-    output [6:0] HEX0_N;
-    output [6:0] HEX1_N;
-    output [6:0] HEX2_N;
-    output [6:0] HEX3_N;
-    output [6:0] HEX4_N;
-    output [6:0] HEX5_N;
+	input CLOCK_500Hz;
+	input [3:0] KEY_N;
+	output [9:0] LEDR;
+	output [6:0] HEX0_N;
 
-    wire        reset_n;
-    wire        press;
-    wire        w_1hz;
-    wire        w_2hz;
-    wire [1:0]  dig;
-    wire [6:0]  seg_line;
+	wire [9:0] q;
+	wire cout;
+	wire a, b, c, d, e, f, g;
+	wire clk_1hz, clk_2hz;
 
-    assign reset_n = 1'b1;
-    assign press   = ~KEY_N[0];
+	reg rst = 1'b1;
 
-    clk_gen_o u0(CLOCK_500Hz, reset_n, w_1hz, w_2hz);
-    cd4017    u1(press, CLOCK_500Hz, reset_n, dig);
-    cd4511    u2(dig, seg_line);
+	always @(posedge CLOCK_500Hz)
+		rst <= 1'b0;
 
-    assign HEX0_N = seg_line;
-    assign HEX1_N = 7'h7F;
-    assign HEX2_N = 7'h7F;
-    assign HEX3_N = 7'h7F;
-    assign HEX4_N = 7'h7F;
-    assign HEX5_N = 7'h7F;
+	cd4017 u_cd4017(~KEY_N[0], rst | q[3], 1'b0, cout, q);
+	cd4511 u_cd4511(q[1], q[2], 1'b0, 1'b0, a, b, c, d, e, f, g);
 
-    assign LEDR[0] = (dig == 2'd0) ? 1'b0 :
-                     (dig == 2'd1) ? w_1hz : w_2hz;
-    assign LEDR[9:1] = 9'b0;
+	clk_gen_o u_clk_1hz(CLOCK_500Hz, 8'd50, 8'd100, clk_1hz);
+	clk_gen_o u_clk_2hz(CLOCK_500Hz, 8'd50, 8'd50, clk_2hz);
+
+	assign HEX0_N = ~{g, f, e, d, c, b, a};
+	assign LEDR = {9'b0, (q[1] & clk_1hz) | (q[2] & clk_2hz)};
 
 endmodule
