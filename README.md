@@ -26,11 +26,24 @@
 
 > [HW04成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW04-grades.md)
 
+- 前四次作业16周周五（周五17:00）截止提交
+
+## [第五次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW05)
+
+> [HW05成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW05-grades.md)
+
+## [第六次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW06)
+
+> [HW06成绩](https://github.com/rosickey/verilog-homework-2026/tree/main/grades/HW06-grades.md)
+
+## [第七次作业](https://github.com/rosickey/verilog-homework-2026/tree/main/assignments/HW07)
+
+
 - 1.作业严格按照文件名规则提交！
 - 2.代码风格严格按照课本统一标准。例如，**不能使用“.” .clk这种形式表示参量** **不能使用“.” .clk这种形式表示参量** **不能使用“.” .clk这种形式表示参量**
 - 3.不符合merge合并都已经reverse撤销
 - 4.请严格按照上述要求修改，检查后，再次慎重提交PR
-
+- 5.每个PR提交一次作业
 ## 一、必须遵守的规则
 
 每位同学使用自己的 GitHub 账号、9 位完整学号、学号分支和个人目录。例如，11 专业 1 号学生的学号为 `240201101`：

@@ -1,0 +1,22 @@
+module DE1_SoC(CLOCK_500Hz, SW, KEY_N, LEDR, HEX0_N, HEX1_N, HEX2_N, HEX3_N, HEX4_N, HEX5_N);
+    input        CLOCK_500Hz;
+    input  [9:0] SW;
+    input  [3:0] KEY_N;
+    output [9:0] LEDR;
+    output [6:0] HEX0_N, HEX1_N, HEX2_N, HEX3_N, HEX4_N, HEX5_N;
+    wire        rst_n = 1'b1, key_in = ~KEY_N[0];
+    wire        clk_1hz, clk_2hz;
+    wire [1:0]  num;
+    wire [6:0]  seg0;
+    clk_gen_o u0(CLOCK_500Hz, rst_n, clk_1hz, clk_2hz);
+    cd4017    u1(key_in, CLOCK_500Hz, rst_n, num);
+    cd4511    u2(num, seg0);
+    assign HEX0_N = seg0;
+    assign HEX1_N = 7'h7F;
+    assign HEX2_N = 7'h7F;
+    assign HEX3_N = 7'h7F;
+    assign HEX4_N = 7'h7F;
+    assign HEX5_N = 7'h7F;
+    assign LEDR[0] = (num==2'd0) ? 1'b0 : (num==2'd1) ? clk_1hz : clk_2hz;
+    assign LEDR[9:1] = 9'b0;
+endmodule
