@@ -1,4 +1,3 @@
-// CD4511 BCD—七段译码器（纯组合，无锁存）：LT 低有效测试，BI 低有效消隐，seg={a..g} 高有效
 module cd4511(bcd, bi_n, lt_n, seg);
     input [3:0] bcd;
     input bi_n, lt_n;
