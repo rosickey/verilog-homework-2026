@@ -16,6 +16,6 @@ begin
             count<=count+1;
     end
 end
-assign q=10'b0000_0000_01<<count;
-assign cout=!(count<9);
+    assign q=10'b0000_0000_01<<count;
+    assign cout=!(count<9);
 endmodule

@@ -35,4 +35,5 @@ module DE1_SoC(
     assign HEX0_N = ~s;
     assign {HEX1_N,HEX2_N,HEX3_N,HEX4_N,HEX5_N} = {5{7'h7f}};
     assign LEDR = {8'b0, q[1] ? c1 : q[2] ? c2 : 1'b0, 1'b0};
+
 endmodule

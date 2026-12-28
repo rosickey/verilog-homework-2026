@@ -21,6 +21,5 @@ module clk_gen_o(
         cnt <= (cnt == 9'd249) ? 9'd0 : cnt + 9'd1;
         if (cnt == 9'd249) c1 <= ~c1;
         if (cnt == 9'd124 || cnt == 9'd249) c2 <= ~c2;
-   
  end
 endmodule
